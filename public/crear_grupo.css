@@ -1,0 +1,105 @@
+/* Estilos para formularios de Creación/Ingreso de Grupos */
+
+.group-management-container {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.group-management-container h2 {
+    color: #1e3a8a; /* Azul corporativo */
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.group-management-container label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.group-management-container input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box; /* Incluye padding en el ancho */
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+.group-management-container input:focus {
+    border-color: #2563eb;
+    outline: none;
+}
+
+.form-actions {
+    margin-top: 30px;
+}
+
+.btn-full-width {
+    width: 100%;
+    /* Estilos primarios */
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-full-width:hover {
+    background-color: #1e40af;
+}
+
+/* Estilo para mensajes de error/éxito */
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 500;
+}@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  .main-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 15px 0;
+  }
+
+  .app-title {
+    font-size: 22px;
+  }
+
+  .group-management-container {
+    width: 100%;
+    margin: 30px auto;
+    padding: 20px;
+    box-shadow: none;
+  }
+
+  .group-management-container h2 {
+    font-size: 22px;
+  }
+
+  input, button {
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  #message {
+    font-size: 13px;
+  }
+}

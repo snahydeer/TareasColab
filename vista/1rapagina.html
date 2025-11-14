@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel de Tareas | TAREASCOLB</title>
+  <link rel="stylesheet" href="../public/1ra.css" /> 
+</head>
+<body>
+  <header class="main-header">
+    <h1 class="app-title">TAREAS COLABORATIVAS</h1>
+    <div class="user-info">
+      <span id="userName">Miembro</span>
+      <button id="logoutButton" class="btn-secondary">Salir</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <div class="button-group-row"> 
+        
+        <div class="action-buttons">
+            <button id="createTaskBtn" class="btn-primary">+ Crear Nueva Tarea</button>
+            <button id="createGroupBtn" class="btn-primary">+ Crear Grupo</button>
+            <button id="joinGroupBtn" class="btn-primary">+ Ingresar a Grupo</button>
+        </div>
+        
+        <div class="management-buttons">
+            <button id="leaveGroupBtn" class="btn-secondary">Salir del Grupo</button>
+            <button id="deleteGroupBtn" class="btn-danger">Eliminar Grupo</button>
+        </div>
+        
+    </div>
+    </div>
+
+    <section class="status-panel">
+      <div class="status-card pending">
+        <h3>Pendientes</h3>
+        <p id="countPending">0</p>
+      </div>
+      <div class="status-card in-progress">
+        <h3>En Curso</h3>
+        <p id="countInProgress">0</p>
+      </div>
+      <div class="status-card completed">
+        <h3>Completadas</h3>
+        <p id="countCompleted">0</p>
+      </div>
+    </section>
+
+    <section class="task-list-section">
+    <h2>
+        Tareas del Grupo: 
+        <span id="activeGroupNameDisplay" style="color: #2563eb;">Cargando grupo...</span> 
+    </h2>
+    
+    <ul id="taskList" class="task-list">
+        </ul>
+</section>
+  </main>
+
+  <!-- Modales simples -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modalTitle"></h3>
+      <form id="modalForm">
+        <label>
+          Nombre del grupo
+          <input type="text" id="groupName" required>
+        </label>
+        <label>
+          Contraseña
+          <input type="password" id="groupPassword" required>
+        </label>
+        <button type="submit" class="btn-primary">Confirmar</button>
+        <button type="button" id="closeModal" class="btn-secondary">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../public/js/panel.js"></script> 
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</body>
+</html>

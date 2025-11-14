@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ingresar a Grupo | TAREASCOLB</title>
+    <link rel="stylesheet" href="../public/1ra.css" /> 
+    <link rel="stylesheet" href="../public/ingresargrupo.css" /> 
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="app-title">TAREAS COLABORATIVAS</h1>
+        <div class="user-info">
+            <button onclick="window.location.href='1rapagina.html'" class="btn-secondary">Volver al Panel</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="group-management-container">
+            <h2>Ingresar a Grupo Existente</h2>
+            
+           <form id="enterGroupForm"> 
+                        <label>
+                            Nombre del grupo:
+                            <input type="text" id="groupName" required autocomplete="off">
+                        </label>
+                        
+                        <label>
+                            Contraseña:
+                            <input type="password" id="groupPassword" required>
+                        </label>
+                        
+                        <button type="submit" class="btn-primary">Ingresar</button> 
+                    </form>
+            <p id="message"></p>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script src="../public/js/ingresar_grupo.js"></script> 
+</body>
+</html>

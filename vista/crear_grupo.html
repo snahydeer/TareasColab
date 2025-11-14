@@ -1,0 +1,48 @@
+<!Doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crear Grupo</title>
+    <link rel="stylesheet" href="../public/1ra.css" /> 
+    
+    <link rel="stylesheet" href="../public/crear_grupo.css" /> 
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="app-title">TAREAS COLABORATIVAS</h1>
+        <div class="user-info">
+            <button onclick="window.location.href='1rapagina.html'" class="btn-secondary">Volver al Panel</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="group-management-container">
+            <h2>Crear Nuevo Grupo</h2>
+            
+            <form id="createGroupForm">
+                <label>
+                    Nombre del Grupo:
+                    <input type="text" id="groupName" required>
+                </label>
+                
+                <label>
+                    Contraseña del Grupo:
+                    <input type="password" id="groupPassword" required>
+                </label>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-full-width">Crear y Unirse</button>
+                </div>
+            </form>
+            
+            <p id="message"></p>
+        </div>
+    </main>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="../public/js/crear_grupo.js"></script> 
+</body>
+</html>

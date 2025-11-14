@@ -1,0 +1,122 @@
+/* --- Estilos para la vista Crear Tarea (crear_tarea.css) --- */
+
+/* 1. CORRECCIÓN DEL BODY */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8; 
+    margin: 0;
+    padding: 0;
+    display: block; 
+    min-height: 0; 
+    box-sizing: border-box;
+}
+
+/* 2. CONTENEDOR DEL FORMULARIO (Centrado) */
+.group-management-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
+    max-width: 600px;
+    width: 90%; 
+    margin: 50px auto; 
+}
+
+.group-management-container h2 {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* 3. ESTILOS DE GRUPO E INPUTS */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+/* Reglas de Ancho para Input y Textarea */
+.group-management-container .input-group input[type="text"],
+.group-management-container .input-group textarea {
+    width: 100% !important; /* Aseguramos que el ancho completo se aplique */
+    padding: 12px;
+    border: 1px solid #d1d5db; 
+    border-radius: 6px;
+    box-sizing: border-box; 
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Efecto de foco limpio */
+.group-management-container .input-group input[type="text"]:focus,
+.group-management-container .input-group textarea:focus {
+    border-color: #2563eb; 
+    outline: none; 
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); 
+}
+
+/* Estilo del botón Guardar */
+.btn-full-width {
+    width: 100%; 
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 20px;
+}
+
+.btn-full-width:hover {
+    background-color: #1e40af;
+}
+
+.form-actions {
+    margin-top: 30px;
+}@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  .main-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 15px 0;
+  }
+
+  .app-title {
+    font-size: 22px;
+  }
+
+  .group-management-container {
+    width: 100%;
+    margin: 30px auto;
+    padding: 20px;
+    box-shadow: none;
+  }
+
+  .group-management-container h2 {
+    font-size: 22px;
+  }
+
+  input, textarea, button {
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  #message {
+    font-size: 13px;
+  }
+}

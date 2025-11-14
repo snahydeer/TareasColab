@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Crear Tarea | TAREASCOLB</title>
+    <link rel="stylesheet" href="../public/1ra.css"> 
+    <link rel="stylesheet" href="../public/crear_tarea.css" /> 
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="app-title">TAREAS COLABORATIVAS</h1>
+        <div class="user-info">
+            <button onclick="window.location.href='1rapagina.html'" class="btn-secondary">Volver al Panel</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="group-management-container">
+            <h2>Crear Nueva Tarea</h2>
+            
+            <form id="createTaskForm">
+                
+                <div class="input-group">
+                    <label for="taskTitle">Título de la Tarea:</label>
+                    <input type="text" id="taskTitle" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="taskDescription">Descripción:</label>
+                    <textarea id="taskDescription" rows="4" required></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="taskAssignedTo">Asignado a (Email del Miembro):</label>
+                    <input type="text" id="taskAssignedTo" placeholder="Opcional: email@miembro.com">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-full-width" id="saveTaskBtn" disabled>Guardar Tarea</button>
+                </div>
+            </form>
+            
+            <p id="message"></p>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="../public/js/crear_tarea.js"></script> 
+</body>
+</html>

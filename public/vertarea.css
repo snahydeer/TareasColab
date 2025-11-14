@@ -1,0 +1,168 @@
+/* --- Base y Estructura --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8; 
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* ⭐⭐ CONTENEDOR DE GESTIÓN (Centrado y con estilo de caja) ⭐⭐ */
+.group-management-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 20px; /* Espaciado alrededor de la caja */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Contenedor de la vista de la tarea (la caja blanca interna) */
+.task-view-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); 
+    max-width: 700px; 
+    width: 100%; 
+    box-sizing: border-box;
+}
+
+/* --- Títulos y Detalles --- */
+/* Estilo del título principal de la tarea (Ahora h2) */
+#taskTitle {
+    color: #1e3a8a;
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 0; /* Aseguramos que el título esté pegado a la parte superior de la caja */
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e0e7ff;
+    padding-bottom: 10px;
+}
+
+#taskDetails p {
+    margin: 8px 0;
+    font-size: 16px;
+    color: #374151;
+}
+
+#taskDetails strong {
+    color: #1f2937;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 120px;
+}
+
+/* Bloque de descripción */
+.description-block {
+    margin: 25px 0; 
+    padding: 18px;
+    border: 1px solid #d1d5db; 
+    border-radius: 8px; 
+    background: #fcfcfc; 
+}
+
+.description-block h3 {
+    color: #1f2937;
+    margin-top: 0;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+#taskDescription {
+    white-space: pre-wrap;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+/* --- Formulario de Actualización de Estado --- */
+.task-update-form {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 20px;
+    margin-top: 30px;
+}
+
+.task-update-form h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.status-input-group {
+    display: flex; 
+    align-items: center;
+    gap: 15px;
+}
+
+.status-input-group label {
+    font-weight: 600;
+    color: #374151;
+    white-space: nowrap;
+}
+
+/* Selector de Estado */
+#newStatusSelect {
+    padding: 10px;
+    border: 1px solid #d1d5db; 
+    border-radius: 6px;
+    font-size: 16px;
+    width: 150px;
+    appearance: none; 
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%232563eb%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13%205.1L146.2%20209.7%2018.8%2074.5a17.6%2017.6%200%200%200-25.3%2024.5l130.6%20129.5a17.6%2017.6%200%200%200%2025.3%200l130.6-129.5a17.6%2017.6%200%200%200%200-24.5z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+    padding-right: 30px; 
+    transition: border-color 0.2s;
+}
+
+#newStatusSelect:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Botón de Guardar Cambio */
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #1e40af;
+}
+
+/* Mensajes de actualización */
+#updateMessage {
+    margin-top: 10px;
+    font-size: 14px;
+    font-style: italic;
+    color: #4b5563;
+}
+
+/* Estilo para el botón Volver al Panel (usando .btn-secondary y .volver-panel) */
+.volver-panel {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: #f0f4f8; 
+    color: #2563eb;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.volver-panel:hover {
+    background-color: #e5e7eb;
+}

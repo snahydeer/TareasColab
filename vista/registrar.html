@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registrar</title>
+  <link rel="stylesheet" href="../public/registrar.css" />
+</head>
+<body>
+  <main class="register-container">
+    <h1>Crear cuenta</h1>
+    <form id="registerForm">
+      <label>
+        Email
+        <input type="email" id="email" required />
+      </label>
+      <label>
+        Contraseña
+        <input type="password" id="password" required />
+      </label>
+      <button type="submit">Registrar</button>
+      <button type="button" id="googleLogin" class="btn-google">Continuar con Google</button>
+
+    </form>
+    <p>¿Ya tienes cuenta? <a href="../Index.html">Iniciar sesión</a></p>
+    <div id="msg" role="status"></div>
+  </main>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDXtOqtf0T6ivyARhpCZJaPzsqGGeIWHpI",
+      authDomain: "tareascolab.firebaseapp.com",
+      databaseURL: "https://tareascolab-default-rtdb.firebaseio.com",
+      projectId: "tareascolab",
+      storageBucket: "tareascolab.firebasestorage.app",
+      messagingSenderId: "368650856443",
+      appId: "1:368650856443:web:e498d0fb3e531db29ccd5e"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    const auth = firebase.auth();
+    const db = firebase.database();
+
+    const msg = document.getElementById('msg');
+    const form = document.getElementById('registerForm');
+const provider = new firebase.auth.GoogleAuthProvider();
+
+  // solo permite crear, no iniciar sesión con Google
+document.getElementById('googleLogin').addEventListener('click', async () => {
+  try {
+    const result = await auth.signInWithPopup(provider);
+    const user = result.user;
+    const dbRef = firebase.database().ref("usuarios/" + user.uid);
+    const snap = await dbRef.get();
+
+    if (!snap.exists()) {
+      await dbRef.set({ uid: user.uid, email: user.email });
+      msg.textContent = "Cuenta creada con Google. Ahora puedes iniciar sesión.";
+    } else {
+      msg.textContent = "Ya tienes cuenta. Inicia sesión.";
+    }
+  } catch (err) {
+    msg.textContent = "Error: " + err.message;
+  }
+});
+
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = 'Procesando...';
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        // Crear usuario en Auth
+        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+        const user = userCredential.user;
+
+        // Crear nodo en Realtime DB con uid y email
+        await db.ref("usuarios/" + user.uid).set({
+          uid: user.uid,
+          email: user.email
+        });
+
+        msg.textContent = 'Cuenta creada con éxito. Ahora puedes iniciar sesión.';
+        msg.className = 'info';
+      } catch (err) {
+        console.error(err);
+        msg.textContent = 'Error: ' + (err.message || 'No se pudo registrar');
+        msg.className = 'info';
+      }
+    });
+  </script>
+</body>
+</html>

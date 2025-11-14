@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title id="taskTitleDoc">Ver Tarea | TAREASCOLB</title>
+    <link rel="stylesheet" href="../public/1ra.css"> 
+    <link rel="stylesheet" href="../public/vertarea.css" /> 
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="app-title">TAREAS COLABORATIVAS</h1>
+        <div class="user-info">
+            <button onclick="window.location.href='1rapagina.html'" class="btn-secondary">Volver al Panel</button>
+        </div>
+    </header>
+
+    <main class="group-management-container"> 
+        <div class="task-view-container"> 
+            
+            <h2 id="taskTitle">Cargando Tarea...</h2>
+            
+            <div id="taskDetails">
+                <p><strong>Creador:</strong> <span id="creatorEmail"></span></p>
+                <p><strong>Asignado a:</strong> <span id="assignedEmail"></span></p>
+                <p class="current-status-display"><strong>Estado Actual:</strong> <span id="currentStatus"></span></p> 
+                
+                <div class="description-block">
+                    <h3>Descripción</h3>
+                    <p id="taskDescription"></p>
+                </div>
+
+                <section id="updateTaskSection" class="task-update-form">
+                    <h3>Actualizar Estado</h3>
+                    <form id="updateTaskForm">
+                        <div class="status-input-group">
+                            <label for="newStatusSelect">Nuevo Estado:</label>
+                            <select id="newStatusSelect" required>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En Curso">En Curso</option>
+                                <option value="Completada">Completada</option>
+                            </select>
+                            <button type="submit" class="btn-primary">Guardar Cambio</button>
+                        </div>
+                        <p id="updateMessage"></p>
+                    </form>
+                </section>
+            </div>
+
+            <a href="1rapagina.html" class="btn-secondary volver-panel">Volver al Panel</a>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="../public/js/ver_tarea.js"></script> 
+</body>
+</html>

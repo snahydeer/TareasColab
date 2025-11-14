@@ -1,0 +1,358 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8; 
+    margin: 0;
+}
+
+/* Header de la aplicación */
+.main-header {
+    background-color: #1e3a8a; /* Azul oscuro corporativo */
+    color: white;
+    /* 🔑 CORRECCIÓN: Aumentar padding para crear espacio arriba y abajo del título */
+    padding: 25px 60px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.app-title {
+    margin: 0;
+    /* 🔑 CORRECCIÓN: Aumentar el tamaño del título para que ocupe más espacio */
+    font-size: 32px; 
+    font-weight: 700;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+#userName {
+    margin-right: 15px;
+    font-size: 16px;
+}
+
+/* Botón secundario en el Header (Salir/Volver al Panel) */
+.btn-secondary {
+    background: none;
+    color: white;
+    border: 1px solid white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+/* --- Contenedor del contenido principal --- */
+.dashboard-container {
+    max-width: 1200px;
+    /* 🔑 CORRECCIÓN: Más margen superior para separar del header */
+    margin: 40px auto; 
+    /* 🔑 CORRECCIÓN: Más padding lateral */
+    padding: 0 30px; 
+}
+
+
+/* --- Sección de Controles y Botones --- */
+
+/* 🔑 CORRECCIÓN: Contenedor principal para separar acciones de gestión */
+.button-group-row {
+    display: flex;
+    justify-content: space-between; /* Manda un grupo a la izquierda y otro a la derecha */
+    align-items: center;
+    margin-bottom: 30px; /* Separación del panel de estados */
+}
+
+/* Botones de acción principales (Crear Tarea, Grupo, Ingresar) */
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    margin-bottom: 0; /* Asegura que no tenga margen inferior global */
+}
+
+.btn-primary:hover {
+    background-color: #1e40af;
+}
+
+.action-buttons button,
+.management-buttons button {
+    margin-right: 10px; 
+}
+
+.action-buttons button:last-child,
+.management-buttons button:last-child {
+    margin-right: 0;
+}
+
+/* Alineación de los botones de Gestión */
+.management-buttons {
+    display: flex;
+    align-items: center;
+}
+
+/* Botón secundario general (usado para Salir/Volver al Panel en otras vistas) */
+.btn-secondary {
+    background-color: #e5e7eb; /* Gris claro */
+    color: #4b5563; /* Texto gris oscuro */
+    border: 1px solid #d1d5db; /* Borde sutil */
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5db; /* Gris un poco más oscuro al pasar el ratón */
+    color: #1f2937; /* Texto más oscuro */
+}
+
+/* Botón de Peligro (Eliminar) */
+.btn-danger {
+    background-color: #c62828; /* rojo */
+    color: white;
+    border: none;
+    border-radius: 6px; 
+    padding: 10px 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-danger:hover {
+    background-color: #b71c1c;
+}
+
+
+/* --- Panel de estado (indicadores) --- */
+.status-panel {
+    display: flex;
+    /* 🔑 CORRECCIÓN: Más espacio entre tarjetas */
+    gap: 30px; 
+    /* Separación de la sección de controles */
+    margin-bottom: 40px; 
+}
+
+.status-card {
+    flex: 1;
+    background: white;
+    /* 🔑 CORRECCIÓN: Más espacio interno dentro de la tarjeta */
+    padding: 25px; 
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.status-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.status-card h3 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.status-card p {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 5px 0 0;
+}
+
+/* Colores para el texto de los contadores */
+.pending p { color: #dc2626; } 
+.in-progress p { color: #f59e0b; } 
+.completed p { color: #059669; } 
+
+
+/* --- Lista de tareas --- */
+.task-list-section h2 {
+    color: #1e3a8a;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* REGLA BASE DEL ITEM DE TAREA (Contenedor) */
+.task-item {
+    background: white;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    /* ⭐⭐ FRanja lateral por defecto (tu CSS la tenía en azul #2563eb) ⭐⭐ */
+    border-left: 5px solid #2563eb; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-left-color 0.3s ease; /* Transición para el cambio de color */
+}
+
+/* Item de tarea de relleno (placeholder) */
+.task-item.placeholder {
+    color: #9ca3af;
+    font-style: italic;
+    border-left: 5px solid #d1d5db; /* Gris suave */
+}
+
+/* Contenido de la tarea (título, estado, asignado) */
+.task-item h4 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+.task-item p {
+    margin: 2px 0;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+/* Botón "Ver" dentro de la tarea (usando btn-sm) */
+.task-item .btn-sm {
+    text-decoration: none;
+    background-color: #3b82f6;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.task-item .btn-sm:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* --- DEFINICIÓN DE COLORES PARA EL BORDE IZQUIERDO POR ESTADO --- */
+
+/* 1. Estado Pendiente */
+/* Usamos .status-Pendiente (mayúsculas/minúsculas) o status-pendiente, dependiendo del JS */
+.task-item.status-pendiente,
+.task-item.status-Pendiente {
+    border-left-color: #dc3545; /* Rojo, coincidiendo con el contador */
+}
+
+/* 2. Estado En Curso */
+.task-item.status-en-curso,
+.task-item.status-EnCurso {
+    border-left-color: #ffc107; /* Naranja/Amarillo, coincidiendo con el contador */
+}
+
+/* 3. Estado Completada */
+.task-item.status-completada,
+.task-item.status-Completada {
+    border-left-color: #28a745; /* Verde, coincidiendo con el contador */
+}
+
+
+/* --- Estilos de Modal (opcional, si los tienes en este archivo) --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal.hidden { display: none; }
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+}
+.modal-content h3 { margin-top: 0; color: #1e3a8a; }
+.modal-content label { display:block; margin-bottom:12px; color:#1e3a8a; }
+.modal-content input { width:100%; padding:8px; }
+
+@media (max-width: 1024px) {
+  .button-group-row {
+    flex-direction: column; /*--Cambia de filas a coluimna*/
+    align-items: stretch;
+    gap: 10px;
+  }
+  .status-panel {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .status-card {
+    flex: 1 1 45%;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  .app-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .button-group-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-buttons,
+  .management-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons button,
+  .management-buttons button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .status-panel {
+    flex-direction: column;
+  }
+
+  .status-card {
+    width: 100%;
+  }
+
+  .dashboard-container {
+    padding: 0 15px;
+  }
+
+  .task-item h4 {
+    font-size: 16px;
+  }
+
+  .task-item p {
+    font-size: 13px;
+  }
+}
